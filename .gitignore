@@ -6,6 +6,8 @@
 # Built application files
 *.apk
 *.ap_
+app/general
+app/play
 
 # Files for the ART/Dalvik VM
 *.dex

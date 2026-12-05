@@ -19,7 +19,7 @@ android {
 
         multiDexEnabled true
 
-        versionCode = 226
+        versionCode = 227
         versionName = "2.8"
 
         testApplicationId = "com.keepassdroid.tests"
