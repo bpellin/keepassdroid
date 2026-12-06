@@ -20,7 +20,6 @@
 package com.keepassdroid;
 
 
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
@@ -48,7 +47,6 @@ import com.keepassdroid.app.App;
 import com.keepassdroid.database.PwGroup;
 import com.keepassdroid.database.edit.OnFinish;
 import com.keepassdroid.settings.AppSettingsActivity;
-import com.keepassdroid.utils.Util;
 import com.keepassdroid.view.ClickView;
 import com.keepassdroid.view.GroupViewOnlyView;
 
@@ -169,6 +167,7 @@ public abstract class GroupBaseActivity extends LockCloseListActivity {
 
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.group, menu);
+        SupportMenu.bind(this, menu);
 
         return true;
     }
@@ -205,16 +204,7 @@ public abstract class GroupBaseActivity extends LockCloseListActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int itemId = item.getItemId();
-        if (itemId == R.id.menu_donate) {
-            try {
-                Util.gotoUrl(this, R.string.donate_url);
-            } catch (ActivityNotFoundException e) {
-                Toast.makeText(this, R.string.error_failed_to_launch_link, Toast.LENGTH_LONG).show();
-                return false;
-            }
-
-            return true;
-        } else if (itemId == R.id.menu_lock) {
+        if (itemId == R.id.menu_lock) {
             App.setShutdown();
             setResult(KeePass.EXIT_LOCK);
             finish();

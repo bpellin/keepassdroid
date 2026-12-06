@@ -24,7 +24,6 @@ import java.util.Date;
 import java.util.UUID;
 
 import android.app.Activity;
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -306,6 +305,7 @@ public abstract class EntryEditActivity extends LockCloseHideActivity {
 
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.entry_edit, menu);
+        SupportMenu.bind(this, menu);
 
 
         MenuItem togglePassword = menu.findItem(R.id.menu_toggle_pass);
@@ -321,16 +321,7 @@ public abstract class EntryEditActivity extends LockCloseHideActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         int itemId = item.getItemId();
 
-        if (itemId == R.id.menu_donate) {
-            try {
-                Util.gotoUrl(this, R.string.donate_url);
-            } catch (ActivityNotFoundException e) {
-                Toast.makeText(this, R.string.error_failed_to_launch_link, Toast.LENGTH_LONG).show();
-                return false;
-            }
-
-            return true;
-        } else if (itemId == R.id.menu_toggle_pass) {
+        if (itemId == R.id.menu_toggle_pass) {
             if ( mShowPassword ) {
                 item.setTitle(R.string.menu_showpass);
                 mShowPassword = false;

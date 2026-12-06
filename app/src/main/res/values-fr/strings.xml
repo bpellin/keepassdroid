@@ -74,7 +74,6 @@
     <string name="error_can_not_handle_uri">KeePassDroid ne peut pas gérer cette URI.</string>
     <string name="error_could_not_create_parent">La création du groupe parent a échoué.</string>
     <string name="error_database_exists">Le fichier existe déjà.</string>
-    <string name="error_failed_to_launch_link">Échec lors de l\'ouverture du lien.</string>
     <string name="error_filename_required">Le nom de fichier est obligatoire.</string>
     <string name="error_file_not_create">Impossible de créer le fichier :</string>
     <string name="error_invalid_db">Base de données invalide.</string>
@@ -129,7 +128,6 @@
     <string name="menu_app_settings">Préférences de l\'application</string>
     <string name="menu_db_settings">Préférences de la base de données</string>
     <string name="menu_delete">Supprimer</string>
-    <string name="menu_donate">Faire un don</string>
     <string name="menu_edit">Modifier</string>
     <string name="menu_hide_password">Masquer le mot de passe</string>
     <string name="menu_lock">Verrouiller la base de données</string>

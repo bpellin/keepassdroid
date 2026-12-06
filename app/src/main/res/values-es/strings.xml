@@ -68,7 +68,6 @@ Spanish translation by José I. Paños. Updated by David García-Abad (23-09-201
     <string name="error_can_not_handle_uri">KeePassDroid no puede manejar este uri.</string>
     <string name="error_could_not_create_parent">No pudo crearse el directorio padre.</string>
     <string name="error_database_exists">Este archivo ya existe.</string>
-    <string name="error_failed_to_launch_link">Fallo al abrir el enlace.</string>
     <string name="error_filename_required">Se necesita un nombre de archivo.</string>
     <string name="error_file_not_create">No se pudo crear el archivo:</string>
     <string name="error_invalid_db">Base de datos no válida.</string>
@@ -116,7 +115,6 @@ Spanish translation by José I. Paños. Updated by David García-Abad (23-09-201
     <string name="menu_app_settings">Configuración</string>
     <string name="menu_db_settings">Configuración de Base de datos</string>
     <string name="menu_delete">Eliminar</string>
-    <string name="menu_donate">Donar</string>
     <string name="menu_edit">Editar</string>
     <string name="menu_hide_password">Ocultar Contraseña</string>
     <string name="menu_lock">Bloquear Base de datos</string>

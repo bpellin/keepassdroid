@@ -26,9 +26,6 @@
     <item android:id="@+id/menu_toggle_pass"
         android:title="@string/menu_showpass"
         app:showAsAction="ifRoom" />
-    <item android:id="@+id/menu_donate"
-        android:title="@string/menu_donate"
-        app:showAsAction="ifRoom" />
     <item android:id="@+id/menu_goto_url"
         android:title="@string/menu_url"
         app:showAsAction="ifRoom" />

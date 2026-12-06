@@ -56,7 +56,6 @@
     <string name="menu_create">Sukurti</string>
     <string name="menu_db_settings">Duomenų bazės nustatymai</string>
     <string name="menu_delete">Išrinti</string>
-    <string name="menu_donate">Aukoti</string>
     <string name="menu_edit">Keisti</string>
     <string name="menu_open">Atidaryti</string>
     <string name="menu_rename">Pervadinti</string>
@@ -95,7 +94,6 @@
     <string name="omitbackup_title">Neiškoti atkūrimo įrašuose</string>
     <string name="pass_filename">KeePass duomenų bazės failas:</string>
     <string name="error_can_not_handle_uri">KeePassDroid negali apdoroti šio uri.</string>
-    <string name="error_failed_to_launch_link"></string>
     <string name="entry_and_or">Įveskite slaptažodį rba raktą, tam kad atidarytumėte duomenų bazę:</string>
     <string name="password_title">Įveskite duomenų bazės slaptažodį</string>
     <string name="entry_not_found">Įrašo duomenys nerasti.</string>

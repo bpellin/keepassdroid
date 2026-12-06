@@ -66,7 +66,6 @@
     <string name="error_can_not_handle_uri">KeePassDroid kan ikkje bruka denne ressursen.</string>
     <string name="error_could_not_create_parent">Klarte ikkje å laga foreldrekatalogen.</string>
     <string name="error_database_exists">Denne fila finst allereie.</string>
-    <string name="error_failed_to_launch_link">Klarte ikkje å lasta lenkja.</string>
     <string name="error_filename_required">Treng eit filnamn.</string>
     <string name="error_file_not_create">Klarte ikkje å laga fila:</string>
     <string name="error_invalid_db">Ugyldig database.</string>
@@ -114,7 +113,6 @@
     <string name="menu_app_settings">Innstillingar</string>
     <string name="menu_db_settings">Databaseinnstillingar</string>
     <string name="menu_delete">Slett</string>
-    <string name="menu_donate">Doner</string>
     <string name="menu_edit">Endra</string>
     <string name="menu_hide_password">Gøym passordet</string>
     <string name="menu_lock">Lås databasen</string>

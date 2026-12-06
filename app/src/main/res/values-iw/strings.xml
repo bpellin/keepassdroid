@@ -68,7 +68,6 @@
   <string name="error_can_not_handle_uri">KeePassDroid לא יכול לטפל ב-URI הזה.</string>
     <string name="error_could_not_create_parent">לא הצליח לפתוח את תקיית האב.</string>
   <string name="error_database_exists">קובץ זה קיים כבר.</string>
-    <string name="error_failed_to_launch_link">הפעלת הקישור נכשלה.</string>
   <string name="error_filename_required">שם קובץ נדרש.</string>
   <string name="error_file_not_create">לא הצליח ליצור קובץ:</string>
   <string name="error_invalid_db">מסד נתונים לא חוקי.</string>
@@ -121,7 +120,6 @@
   <string name="menu_app_settings">העדפות</string>
   <string name="menu_db_settings">הגדרות מסד נתונים</string>
   <string name="menu_delete">מחק</string>
-  <string name="menu_donate">תרום</string>
   <string name="menu_edit">ערוך</string>
   <string name="menu_hide_password">הסתר סיסמה</string>
     <string name="menu_lock">נעל מסד נתונים</string>

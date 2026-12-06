@@ -74,7 +74,6 @@
     <string name="error_can_not_handle_uri">O KeePassDroid não suporta esta URI.</string>
     <string name="error_could_not_create_parent">Não foi possível criar diretório pai.</string>
     <string name="error_database_exists">Este ficheiro já existe.</string>
-    <string name="error_failed_to_launch_link">Falha ao abrir hiperligação.</string>
     <string name="error_filename_required">É obrigatório introduzir um nome para o ficheiro.</string>
     <string name="error_file_not_create">Não foi possível criar o ficheiro:</string>
     <string name="error_invalid_db">Base de dados inválida.</string>
@@ -129,7 +128,6 @@
     <string name="menu_app_settings">Definições</string>
     <string name="menu_db_settings">Definições da base de dados</string>
     <string name="menu_delete">Eliminar</string>
-    <string name="menu_donate">Fazer donativo</string>
     <string name="menu_edit">Editar</string>
     <string name="menu_hide_password">Ocultar palavra-passe</string>
     <string name="menu_lock">Bloquear base de dados</string>

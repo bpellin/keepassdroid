@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
- Copyright 2012-2020 Brian Pellin.
-     
+ Copyright 2009-2020 Brian Pellin.
+
  This file is part of KeePassDroid.
 
   KeePassDroid is free software: you can redistribute it and/or modify
@@ -16,16 +16,12 @@
 
   You should have received a copy of the GNU General Public License
   along with KeePassDroid.  If not, see <http://www.gnu.org/licenses/>.
+
+  Italian translation by Diego Pierotto. Updated by anthologist on February 2020.
+
 -->
-<menu xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/menu_toggle_pass"
-        android:title="@string/menu_showpass"
-        app:showAsAction="ifRoom"
-    />
-    <item android:id="@+id/menu_donate"
-        android:title="@string/menu_support_developer"
-        app:showAsAction="never"
-        android:visible="false"
-        />
-</menu>
+<resources>
+    <string name="error_failed_to_launch_link">Impossibile aprire il collegamento.</string>
+    <string name="menu_donate">Dona</string>
+    <string name="menu_patreon">Patreon</string>
+</resources>

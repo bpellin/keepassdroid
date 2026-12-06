@@ -66,7 +66,6 @@
     <string name="error_can_not_handle_uri">KeePassDroidはこのuriを処理できません。</string>
     <string name="error_could_not_create_parent">親ディレクトリを作成できませんでした。</string>
     <string name="error_database_exists">ファイルが既に存在します。</string>
-    <string name="error_failed_to_launch_link">リンクを開けませんでした。</string>
     <string name="error_filename_required">ファイル名は必須入力です。</string>
     <string name="error_file_not_create">ファイルを作成できません。</string>
     <string name="error_invalid_db">無効なデータベースです。</string>
@@ -114,7 +113,6 @@
     <string name="menu_app_settings">設定</string>
     <string name="menu_db_settings">データベース設定</string>
     <string name="menu_delete">削除</string>
-    <string name="menu_donate">寄付</string>
     <string name="menu_edit">編集</string>
     <string name="menu_hide_password">パスワードを隠す</string>
     <string name="menu_lock">データベースをロック</string>

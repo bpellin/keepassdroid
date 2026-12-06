@@ -77,7 +77,6 @@
     <string name="error_can_not_handle_uri">KeePassDroid kann diese URI-Adresse nicht verarbeiten.</string>
     <string name="error_could_not_create_parent">Verzeichnis konnte nicht erstellt werden.</string>
     <string name="error_database_exists">Die Datei existiert bereits.</string>
-    <string name="error_failed_to_launch_link">Fehler beim Öffnen der Verknüpfung.</string>
     <string name="error_filename_required">Ein Dateiname wird benötigt.</string>
     <string name="error_file_not_create">Konnte Datei nicht erstellen:</string>
     <string name="error_invalid_db">Ungültige Datenbank.</string>
@@ -132,7 +131,6 @@
     <string name="menu_app_settings">Einstellungen</string>
     <string name="menu_db_settings">Datenbank-Einstellungen</string>
     <string name="menu_delete">Löschen</string>
-    <string name="menu_donate">Spenden</string>
     <string name="menu_edit">Ändern</string>
     <string name="menu_hide_password">Passwort verstecken</string>
     <string name="menu_lock">Datenbank sperren</string>

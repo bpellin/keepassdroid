@@ -63,6 +63,7 @@ import com.keepassdroid.GroupActivity;
 import com.keepassdroid.PasswordActivity;
 import com.keepassdroid.ProgressTask;
 import com.keepassdroid.SetPasswordDialog;
+import com.keepassdroid.SupportMenu;
 import com.keepassdroid.app.App;
 import com.keepassdroid.compat.ContentResolverCompat;
 import com.keepassdroid.compat.StorageAF;
@@ -556,17 +557,7 @@ public class FileSelectActivity extends AppCompatActivity {
         
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.fileselect, menu);
-
-        return true;
-    }
-
-    private boolean launchUrl(int resId) {
-        try {
-            Util.gotoUrl(this, resId);
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, R.string.error_failed_to_launch_link, Toast.LENGTH_LONG).show();
-            return false;
-        }
+        SupportMenu.bind(this, menu);
 
         return true;
     }
@@ -574,11 +565,7 @@ public class FileSelectActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
-        if (id == R.id.menu_patreon) {
-            return launchUrl(R.string.patreon_url);
-        } else if (id == R.id.menu_donate) {
-            return launchUrl(R.string.donate_url);
-        } else if (id == R.id.menu_about) {
+        if (id == R.id.menu_about) {
             AboutDialog dialog = new AboutDialog(this);
             dialog.show();
             return true;

@@ -88,7 +88,6 @@
     <string name="error_can_not_handle_uri">KeePassDroid 无法处理这个统一资源标识符</string>
     <string name="error_could_not_create_parent">无法创建父目录</string>
     <string name="error_database_exists">这个文件已存在</string>
-    <string name="error_failed_to_launch_link">启动链接失败</string>
     <string name="error_filename_required">需要一个文件名</string>
     <string name="error_file_not_create">无法创建文件:</string>
     <string name="error_invalid_db">无效的数据库</string>
@@ -143,16 +142,13 @@
     <string name="menu_app_settings">设置</string>
     <string name="menu_db_settings">数据库设置</string>
     <string name="menu_delete">删除</string>
-    <string name="menu_donate">捐赠</string>
     <string name="menu_edit">编辑</string>
     <string name="menu_hide_password">隐藏密码</string>
     <string name="menu_lock">锁定数据库</string>
     <string name="menu_open">打开</string>
-    <string name="menu_patreon">Patreon</string>
     <string name="menu_rename">重命名</string>
     <string name="menu_search">搜索</string>
     <string name="menu_showpass">展示密码</string>
-    <string name="menu_support_developer">支持开发者</string>
     <string name="menu_url">前往 URL</string>
     <string name="minus">负值</string>
     <string name="never">从未</string>

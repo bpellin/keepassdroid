@@ -71,7 +71,6 @@
     <string name="error_can_not_handle_uri">KeePassDroid ei osaa käsitellä tätä osoitetta.</string>
     <string name="error_could_not_create_parent">Virhe aliryhmän luonnissa.</string>
     <string name="error_database_exists">Tiedosto on jo olemassa.</string>
-    <string name="error_failed_to_launch_link">Linkin avaus epäonnistui.</string>
     <string name="error_filename_required">Tiedostonimi on pakollinen.</string>
     <string name="error_file_not_create">Tiedoston luonti epäonnistui:</string>
     <string name="error_invalid_db">Viallinen salasanatietokanta.</string>
@@ -125,7 +124,6 @@
     <string name="menu_app_settings">Asetukset</string>
     <string name="menu_db_settings">Salasanatietokannan asetukset</string>
     <string name="menu_delete">Poista</string>
-    <string name="menu_donate">Lahjoita</string>
     <string name="menu_edit">Muokkaa</string>
     <string name="menu_hide_password">Piilota salasana</string>
     <string name="menu_lock">Lukitse salasanatietokanta</string>

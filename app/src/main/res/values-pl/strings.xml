@@ -71,7 +71,6 @@ along with KeePassDroid. If not, see <http://www.gnu.org/licenses/>.
     <string name="error_can_not_handle_uri">KeePassDroid nie potrafi obsłużyć tego uri.</string>
     <string name="error_could_not_create_parent">Nie można utworzyć folderu nadrzędnego.</string>
     <string name="error_database_exists">Plik o podanej nazwie już istnieje.</string>
-    <string name="error_failed_to_launch_link">Błąd przy uruchamianiu linku.</string>
     <string name="error_filename_required">Wymagana nazwa pliku.</string>
     <string name="error_file_not_create">Nie można utworzyć pliku:</string>
     <string name="error_invalid_db">Nieprawidłowa baza danych.</string>
@@ -125,7 +124,6 @@ along with KeePassDroid. If not, see <http://www.gnu.org/licenses/>.
     <string name="menu_app_settings">Ustawienia</string>
     <string name="menu_db_settings">Ustawienia bazy danych</string>
     <string name="menu_delete">Usuń</string>
-    <string name="menu_donate">Dotuj</string>
     <string name="menu_edit">Edytuj</string>
     <string name="menu_hide_password">Ukryj hasło</string>
     <string name="menu_lock">Zablokuj bazę danych</string>

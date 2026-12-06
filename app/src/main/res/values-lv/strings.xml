@@ -52,7 +52,6 @@
     <string name="error_can_not_handle_uri">Neizdevās pātiet uz norādīto adresi.</string>
     <string name="error_could_not_create_parent">Neizdevās izveidot mātes direktoriju.</string>
     <string name="error_database_exists">Šāds fails jau pastāv.</string>
-    <string name="error_failed_to_launch_link">Neizdevās atvērt saiti.</string>
     <string name="error_filename_required">Nepieciešams faila nosaukums.</string>
     <string name="error_file_not_create">Neizdevās izveidot failu:</string>
     <string name="error_invalid_db">Nederīga datu bāze.</string>
@@ -106,7 +105,6 @@
     <string name="menu_app_settings">Iestatījumi</string>
     <string name="menu_db_settings">Datu bāzes iestatījumi</string>
     <string name="menu_delete">Dzēst</string>
-    <string name="menu_donate">Ziedot</string>
     <string name="menu_edit">Rediģēt</string>
     <string name="menu_hide_password">Paslēpt paroli</string>
     <string name="menu_lock">Bloķēt datu bāzi</string>

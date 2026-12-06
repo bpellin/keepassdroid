@@ -89,7 +89,6 @@
     <string name="error_can_not_handle_uri">Невозможно перейти по указанному адресу</string>
     <string name="error_could_not_create_parent">Невозможно создать родительскую папку</string>
     <string name="error_database_exists">Такой файл уже существует</string>
-    <string name="error_failed_to_launch_link">Невозможно открыть ссылку</string>
     <string name="error_filename_required">Введите имя файла</string>
     <string name="error_file_not_create">Невозможно создать файл:</string>
     <string name="error_invalid_db">Неправильный формат базы</string>
@@ -144,16 +143,13 @@
     <string name="menu_app_settings">Настройки</string>
     <string name="menu_db_settings">Настройки базы</string>
     <string name="menu_delete">Удалить</string>
-    <string name="menu_donate">Поддержать</string>
     <string name="menu_edit">Правка</string>
     <string name="menu_hide_password">Скрыть</string>
     <string name="menu_lock">Блокировка</string>
     <string name="menu_open">Открыть</string>
-    <string name="menu_patreon">Patreon</string>
     <string name="menu_rename">Новое имя</string>
     <string name="menu_search">Поиск</string>
     <string name="menu_showpass">Показать</string>
-    <string name="menu_support_developer">Поддержать разработчика</string>
     <string name="menu_url">Ссылка</string>
     <string name="minus">-Дефис-</string>
     <string name="never">Никогда</string>

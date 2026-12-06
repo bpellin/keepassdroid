@@ -73,7 +73,6 @@
     <string name="error_can_not_handle_uri">KeePassDroid-ek ezin dut uri hau kudeatu.</string>
     <string name="error_could_not_create_parent">Ezin izan da aita-direktorioa sortu.</string>
     <string name="error_database_exists">Fitxategia esistitzen da.</string>
-    <string name="error_failed_to_launch_link">Ezin izan da esteka ireki.</string>
     <string name="error_filename_required">Fitxategi izen bat beharrezkoa da.</string>
     <string name="error_file_not_create">Ezin izan da fitxategia sortu:</string>
     <string name="error_invalid_db">Datubase baliogabea.</string>
@@ -127,7 +126,6 @@
     <string name="menu_app_settings">Ezarpenak</string>
     <string name="menu_db_settings">Datubasearen ezarpenak</string>
     <string name="menu_delete">Ezabatu</string>
-    <string name="menu_donate">Dirua eman</string>
     <string name="menu_edit">Editatu</string>
     <string name="menu_hide_password">Pasahitza Ezkutatu</string>
     <string name="menu_lock">Datubasea Blokeatu</string>

@@ -67,7 +67,6 @@
     <string name="error_can_not_handle_uri">Nem található kezelő ehhez az uri-hoz.</string>
     <string name="error_could_not_create_parent">Nem sikerült létrehozni szülő könyvtárat.</string>
     <string name="error_database_exists">A fájl már létezik.</string>
-    <string name="error_failed_to_launch_link">Hiba a cím megnyitásakor.</string>
     <string name="error_filename_required">Fájlnév szükséges.</string>
     <string name="error_file_not_create">Nem sikerült létrehozni a fájlt:</string>
     <string name="error_invalid_db">Érvénytelen adatbázis.</string>
@@ -122,7 +121,6 @@
     <string name="menu_app_settings">Beállítások</string>
     <string name="menu_db_settings">Adatbázis beállítások</string>
     <string name="menu_delete">Törlés</string>
-    <string name="menu_donate">Támogatás</string>
     <string name="menu_edit">Szerkesztés</string>
     <string name="menu_hide_password">Jelszó elrejtése</string>
     <string name="menu_lock">Adatbázis lezárása</string>

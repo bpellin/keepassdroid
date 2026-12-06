@@ -66,7 +66,6 @@
     <string name="error_can_not_handle_uri">KeePassDroid nevie použiť túto uri.</string>
     <string name="error_could_not_create_parent">Neviem vytvoriť nadradený adresár.</string>
     <string name="error_database_exists">Tento súbor už existuje.</string>
-    <string name="error_failed_to_launch_link">Nedá sa spustiť odkaz.</string>
     <string name="error_filename_required">Vyžaduje sa názov súboru.</string>
     <string name="error_file_not_create">Neviem vytvoriť súbor:</string>
     <string name="error_invalid_db">Chybná databáza.</string>
@@ -114,7 +113,6 @@
     <string name="menu_app_settings">Nastavenia</string>
     <string name="menu_db_settings">Nastavenia Databázy</string>
     <string name="menu_delete">Zmazať</string>
-    <string name="menu_donate">Darovať</string>
     <string name="menu_edit">Upraviť</string>
     <string name="menu_hide_password">Skryť Heslo</string>
     <string name="menu_lock">Zamknúť Databázu</string>

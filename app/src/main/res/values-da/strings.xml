@@ -73,7 +73,6 @@
     <string name="error_can_not_handle_uri">KeePassDroid kan ikke håndtere denne uri.</string>
     <string name="error_could_not_create_parent">Kunne ikke oprette rodbiblioteket.</string>
     <string name="error_database_exists">Denne fil eksisterer allerede.</string>
-    <string name="error_failed_to_launch_link">Det mislykkedes at åbne linket.</string>
     <string name="error_filename_required">Et filnavn er påkrævet.</string>
     <string name="error_file_not_create">Kunne ikke oprette fil:</string>
     <string name="error_invalid_db">Ugyldig database.</string>
@@ -127,7 +126,6 @@
     <string name="menu_app_settings">Indstillinger</string>
     <string name="menu_db_settings">Database indstillinger</string>
     <string name="menu_delete">Slet</string>
-    <string name="menu_donate">Donér</string>
     <string name="menu_edit">Rediger</string>
     <string name="menu_hide_password">Skjul adgangskode</string>
     <string name="menu_lock">Lås database</string>

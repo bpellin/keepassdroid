@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
- Copyright 2018-2020 Brian Pellin.
+ Copyright 2012-2020 Brian Pellin.
      
  This file is part of KeePassDroid.
 
@@ -22,30 +22,23 @@
     <item android:id="@+id/menu_search"
         android:icon="@android:drawable/ic_menu_search"
         android:title="@string/menu_search"
-        app:showAsAction="ifRoom"
-    />
+        app:showAsAction="ifRoom" />
     <item android:id="@+id/menu_lock"
         android:icon="@android:drawable/ic_lock_lock"
         android:title="@string/menu_lock"
-        app:showAsAction="ifRoom"
-    />
+        app:showAsAction="ifRoom" />
     <item android:id="@+id/menu_donate"
-        android:title="@string/menu_support_developer"
-        app:showAsAction="never"
-        android:visible="false"
-        />
+        android:title="@string/menu_donate"
+        app:showAsAction="ifRoom" />
     <item android:id="@+id/menu_app_settings"
         android:icon="@android:drawable/ic_menu_preferences"
         android:title="@string/menu_app_settings"
-        app:showAsAction="ifRoom"
-    />
+        app:showAsAction="ifRoom" />
     <item android:id="@+id/menu_change_master_key"
         android:title="@string/menu_change_key"
-        app:showAsAction="never"
-    />
+        app:showAsAction="never" />
     <item android:id="@+id/menu_sort"
         android:icon="@android:drawable/ic_menu_sort_by_size"
         android:title="@string/sort_name"
-        app:showAsAction="never"
-    />
+        app:showAsAction="never" />
 </menu>

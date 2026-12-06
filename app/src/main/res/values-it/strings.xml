@@ -86,7 +86,6 @@
     <string name="error_can_not_handle_uri">KeePassDroid non può gestire questo URL.</string>
     <string name="error_could_not_create_parent">Impossibile creare la directory principale.</string>
     <string name="error_database_exists">File già esistente.</string>
-    <string name="error_failed_to_launch_link">Impossibile aprire il collegamento.</string>
     <string name="error_filename_required">È necessario un nome file.</string>
     <string name="error_file_not_create">Impossibile creare il file:</string>
     <string name="error_invalid_db">Database non valido.</string>
@@ -141,12 +140,10 @@
     <string name="menu_app_settings">Impostazioni</string>
     <string name="menu_db_settings">Impostazioni database</string>
     <string name="menu_delete">Elimina</string>
-    <string name="menu_donate">Dona</string>
     <string name="menu_edit">Modifica</string>
     <string name="menu_hide_password">Nascondi password</string>
     <string name="menu_lock">Blocca database</string>
     <string name="menu_open">Apri</string>
-    <string name="menu_patreon">Patreon</string>
     <string name="menu_rename">Rinomina</string>
     <string name="menu_search">Cerca</string>
     <string name="menu_showpass">Mostra password</string>
