@@ -1,3 +1,7 @@
+KeePassDroid (2.8.1)
+ * Restructure play flavor
+
+KeePassDroid (2.8)
  * Support KDBX 4.2 database format
  * Get persistable permissions for key file
  * use Dejavu Sans Mono font when showing entry data

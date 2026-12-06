@@ -19,8 +19,8 @@ android {
 
         multiDexEnabled true
 
-        versionCode = 227
-        versionName = "2.8"
+        versionCode = 230
+        versionName = "2.8.1"
 
         testApplicationId = "com.keepassdroid.tests"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
