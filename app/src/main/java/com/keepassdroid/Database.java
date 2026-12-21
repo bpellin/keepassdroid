@@ -30,6 +30,7 @@ import com.keepassdroid.database.PwDatabase;
 import com.keepassdroid.database.PwDatabaseV3;
 import com.keepassdroid.database.PwGroup;
 import com.keepassdroid.database.exception.ContentFileNotFoundException;
+import com.keepassdroid.database.exception.ContentPermissionDeniedException;
 import com.keepassdroid.database.exception.FileUriException;
 import com.keepassdroid.database.exception.InvalidDBException;
 import com.keepassdroid.database.exception.InvalidPasswordException;
@@ -122,6 +123,9 @@ public class Database {
         InputStream is, kfIs;
         try {
             is = UriUtil.getUriInputStream(ctx, uri);
+        } catch (SecurityException e) {
+            Log.e("KPD", "Database::LoadData", e);
+            throw new ContentPermissionDeniedException(uri);
         } catch (Exception e) {
             Log.e("KPD", "Database::LoadData", e);
             throw ContentFileNotFoundException.getInstance(uri);
@@ -129,6 +133,9 @@ public class Database {
 
         try {
             kfIs = UriUtil.getUriInputStream(ctx, keyfile);
+        } catch (SecurityException e) {
+            Log.e("KPD", "Database::LoadData", e);
+            throw new ContentPermissionDeniedException(keyfile);
         } catch (Exception e) {
             Log.e("KPD", "Database::LoadData", e);
             throw ContentFileNotFoundException.getInstance(keyfile);

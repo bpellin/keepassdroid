@@ -107,6 +107,11 @@
     <string name="field_value">Field value</string>
     <string name="FileNotFound">File not found.</string>
     <string name="file_not_found_content">File not found. Try reopening from your content provider.</string>
+    <string name="file_permission_lost_title">Access to file lost</string>
+    <string name="file_permission_lost_message">KeePassDroid no longer has permission to open %1$s. This happens when another app replaces the file, or when access was never saved.\n\nSelect the file again, or grant access to its folder to keep access when the file is replaced.</string>
+    <string name="file_permission_lost_select_file">Select file</string>
+    <string name="file_permission_lost_select_folder">Grant folder access</string>
+    <string name="file_permission_lost_wrong_folder">The selected folder does not contain %1$s.</string>
     <string name="file_browser">File Browser</string>
     <string name="generate_password">Generate Password</string>
     <string name="group">Group</string>

@@ -21,6 +21,7 @@ package com.keepassdroid.fileselect;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -244,6 +245,24 @@ public class RecentFileHistory {
         }
 
         if (save) {
+            savePrefs();
+        }
+    }
+
+    /** Replaces every database or key file entry equal to oldUri, keeping its position. */
+    public void replaceFile(Uri oldUri, Uri newUri) {
+        init();
+
+        String oldName = oldUri.toString();
+        String newName = newUri.toString();
+
+        List<String> files = databases.getValue();
+        boolean dbChanged = Collections.replaceAll(files, oldName, newName);
+        if (dbChanged) {
+            updateDatabases(files);
+        }
+
+        if (Collections.replaceAll(keyfiles, oldName, newName) || dbChanged) {
             savePrefs();
         }
     }
