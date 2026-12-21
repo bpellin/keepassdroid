@@ -22,15 +22,19 @@ package com.keepassdroid.fragments;
 import android.app.Activity;
 import android.app.backup.BackupManager;
 import android.content.ActivityNotFoundException;
+import android.content.ContentResolver;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
+import android.provider.DocumentsContract;
+import android.provider.OpenableColumns;
 import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -48,6 +52,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.biometric.BiometricManager;
 import androidx.biometric.BiometricPrompt;
@@ -87,6 +92,8 @@ public class PasswordFragment extends Fragment implements BiometricHelper.Biomet
     private static final int FILE_BROWSE = 256;
     public static final int GET_CONTENT = 257;
     private static final int OPEN_DOC = 258;
+    private static final int REGRANT_FILE = 259;
+    private static final int REGRANT_FOLDER = 260;
 
     private static final String KEY_PASSWORD = "password";
     private static final String KEY_LAUNCH_IMMEDIATELY = "launchImmediately";
@@ -98,6 +105,8 @@ public class PasswordFragment extends Fragment implements BiometricHelper.Biomet
 
     private Uri mDbUri = null;
     private Uri mKeyUri = null;
+    // Database or key file URI awaiting a permission re-grant
+    private Uri mPermissionDeniedUri = null;
     private boolean mRememberKeyfile;
     SharedPreferences prefs;
     SharedPreferences prefsNoBackup;
@@ -438,6 +447,13 @@ public class PasswordFragment extends Fragment implements BiometricHelper.Biomet
                     }
                 }
                 break;
+            case REGRANT_FILE:
+            case REGRANT_FOLDER:
+                if (resultCode == Activity.RESULT_OK && data != null && data.getData() != null
+                        && mPermissionDeniedUri != null) {
+                    onPermissionRegranted(requestCode == REGRANT_FOLDER, data);
+                }
+                break;
         }
 
     }
@@ -483,12 +499,20 @@ public class PasswordFragment extends Fragment implements BiometricHelper.Biomet
     }
 
     private String getPreferenceKeyValue() {
+        return getPreferenceKeyValue(mDbUri);
+    }
+
+    private String getPreferenceKeyValue(Uri dbUri) {
         // makes it possible to store passwords uniqly per database
-        return PREF_KEY_VALUE_PREFIX + (mDbUri != null ? mDbUri.getPath() : "");
+        return PREF_KEY_VALUE_PREFIX + (dbUri != null ? dbUri.getPath() : "");
     }
 
     private String getPreferenceKeyIvSpec() {
-        return PREF_KEY_IV_PREFIX + (mDbUri != null ? mDbUri.getPath() : "");
+        return getPreferenceKeyIvSpec(mDbUri);
+    }
+
+    private String getPreferenceKeyIvSpec(Uri dbUri) {
+        return PREF_KEY_IV_PREFIX + (dbUri != null ? dbUri.getPath() : "");
     }
 
     // Moved this to the foreground TOOD: Move this to a more typical pattern
@@ -762,7 +786,9 @@ public class PasswordFragment extends Fragment implements BiometricHelper.Biomet
         App.clearShutdown();
 
         Handler handler = new Handler();
-        LoadDB task = new LoadDB(db, activity, mDbUri, pass, keyfile, new PasswordFragment.AfterLoad(handler, db));
+        PasswordFragment.AfterLoad afterLoad = new PasswordFragment.AfterLoad(handler, db);
+        LoadDB task = new LoadDB(db, activity, mDbUri, pass, keyfile, afterLoad);
+        afterLoad.task = task;
         ProgressTask pt = new ProgressTask(activity, task, R.string.loading_database);
         pt.run();
     }
@@ -773,6 +799,7 @@ public class PasswordFragment extends Fragment implements BiometricHelper.Biomet
     private final class AfterLoad extends OnFinish {
 
         private Database db;
+        private LoadDB task;
 
         public AfterLoad(
                 Handler handler,
@@ -815,10 +842,158 @@ public class PasswordFragment extends Fragment implements BiometricHelper.Biomet
                         GroupActivity.Launch(mActivity);
                     }
                 }
+            } else if (task.getPermissionDeniedUri() != null && mActivity != null) {
+                showPermissionLostDialog(task.getPermissionDeniedUri());
             } else {
                 displayMessage(mActivity);
             }
         }
+    }
+
+    /** Offers to restore access to uri by selecting the file again or granting access to its folder. */
+    private void showPermissionLostDialog(Uri uri) {
+        mPermissionDeniedUri = uri;
+        String name = UriUtil.getFileName(uri, mActivity);
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(mActivity);
+        builder.setTitle(R.string.file_permission_lost_title);
+        builder.setMessage(getString(R.string.file_permission_lost_message, name));
+        builder.setPositiveButton(R.string.file_permission_lost_select_file, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                requestPermissionRegrant(false);
+            }
+        });
+        // Folder grants need a documents provider URI. Not isDocumentUri(), which depends on
+        // package visibility of the provider.
+        if (getDocumentId(uri) != null) {
+            builder.setNeutralButton(R.string.file_permission_lost_select_folder, new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    requestPermissionRegrant(true);
+                }
+            });
+        }
+        builder.setNegativeButton(android.R.string.cancel, null);
+        builder.show();
+    }
+
+    /** Opens the file or folder picker at the location of the URI that lost its permission. */
+    private void requestPermissionRegrant(boolean folder) {
+        Intent i;
+        if (folder) {
+            i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+        } else {
+            i = new Intent(StorageAF.ACTION_OPEN_DOCUMENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType("*/*");
+        }
+        // Start the picker where the file is
+        i.putExtra(DocumentsContract.EXTRA_INITIAL_URI, mPermissionDeniedUri);
+        startActivityForResult(i, folder ? REGRANT_FOLDER : REGRANT_FILE);
+    }
+
+    /**
+     * Persists the picked grant, re-points the denied URI to the picked file (or to the same
+     * document within the picked folder) and retries loading.
+     */
+    private void onPermissionRegranted(boolean folder, Intent data) {
+        Uri oldUri = mPermissionDeniedUri;
+        mPermissionDeniedUri = null;
+
+        ContentResolver resolver = mActivity.getContentResolver();
+        Uri picked = data.getData();
+        int flags = data.getFlags()
+                & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        ContentResolverCompat.takePersistableUriPermission(resolver, picked, flags);
+
+        Uri newUri = picked;
+        if (folder) {
+            newUri = getDocumentUriInTree(resolver, picked, oldUri);
+            if (newUri == null) {
+                Toast.makeText(mActivity, getString(R.string.file_permission_lost_wrong_folder,
+                        UriUtil.getFileName(oldUri, mActivity)), Toast.LENGTH_LONG).show();
+                return;
+            }
+        }
+
+        if (!newUri.equals(oldUri)) {
+            replaceUri(oldUri, newUri);
+        }
+
+        // Retry with the password or key file still entered
+        confirmButton.performClick();
+    }
+
+    /** Returns the URI of document through the tree, or null if the tree does not contain it. */
+    private Uri getDocumentUriInTree(ContentResolver resolver, Uri tree, Uri document) {
+        String documentId = getDocumentId(document);
+        if (documentId == null || !tree.getAuthority().equals(document.getAuthority())) {
+            return null;
+        }
+
+        try {
+            Uri uri = DocumentsContract.buildDocumentUriUsingTree(tree, documentId);
+            // Throws SecurityException if the document is not a descendant of the tree
+            Cursor cursor = resolver.query(uri, new String[]{OpenableColumns.DISPLAY_NAME},
+                    null, null, null);
+            if (cursor == null) {
+                return null;
+            }
+            try {
+                return cursor.moveToFirst() ? uri : null;
+            } finally {
+                cursor.close();
+            }
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** Returns the document ID of a document or tree document URI, otherwise null. */
+    private static String getDocumentId(Uri uri) {
+        try {
+            return DocumentsContract.getDocumentId(uri);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Re-points recent files and either the key file field or the database (default database
+     * setting, biometric credentials) from oldUri to newUri.
+     */
+    private void replaceUri(Uri oldUri, Uri newUri) {
+        App.getFileHistory().replaceFile(oldUri, newUri);
+
+        if (!oldUri.equals(mDbUri)) {
+            // Key file
+            mKeyUri = newUri;
+            setEditText(R.id.pass_keyfile, newUri.toString());
+            return;
+        }
+
+        String value = prefsNoBackup.getString(getPreferenceKeyValue(oldUri), null);
+        String ivSpec = prefsNoBackup.getString(getPreferenceKeyIvSpec(oldUri), null);
+        if (value != null && ivSpec != null) {
+            prefsNoBackup.edit()
+                    .remove(getPreferenceKeyValue(oldUri))
+                    .remove(getPreferenceKeyIvSpec(oldUri))
+                    .putString(getPreferenceKeyValue(newUri), value)
+                    .putString(getPreferenceKeyIvSpec(newUri), ivSpec)
+                    .commit();
+        }
+
+        String defaultFilename = prefs.getString(PasswordActivity.KEY_DEFAULT_FILENAME, "");
+        if (UriUtil.equalsDefaultfile(oldUri, defaultFilename)) {
+            prefs.edit().putString(PasswordActivity.KEY_DEFAULT_FILENAME, newUri.toString()).apply();
+
+            BackupManager backupManager = new BackupManager(getContext());
+            backupManager.dataChanged();
+        }
+
+        mDbUri = newUri;
+        setEditText(R.id.filename, newUri.toString());
     }
 
     private class OkClickHandler implements View.OnClickListener {

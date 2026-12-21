@@ -33,6 +33,7 @@ import com.keepassdroid.database.edit.OnFinish;
 import com.keepassdroid.database.edit.RunnableOnFinish;
 import com.keepassdroid.database.exception.ArcFourException;
 import com.keepassdroid.database.exception.ContentFileNotFoundException;
+import com.keepassdroid.database.exception.ContentPermissionDeniedException;
 import com.keepassdroid.database.exception.EmptyKeyException;
 import com.keepassdroid.database.exception.InvalidAlgorithmException;
 import com.keepassdroid.database.exception.InvalidDBException;
@@ -50,6 +51,7 @@ public class LoadDB extends RunnableOnFinish {
     private Database mDb;
     private Context mCtx;
     private boolean mRememberKeyfile;
+    private volatile Uri mPermissionDeniedUri = null;
 
     public LoadDB(Database db, Context ctx, Uri uri, String pass, Uri key, OnFinish finish) {
         super(finish);
@@ -62,6 +64,11 @@ public class LoadDB extends RunnableOnFinish {
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ctx);
         mRememberKeyfile = prefs.getBoolean(ctx.getString(R.string.keyfile_key), ctx.getResources().getBoolean(R.bool.keyfile_default));
+    }
+
+    /** URI (database or key file) the content provider denied access to, if that failed the load. */
+    public Uri getPermissionDeniedUri() {
+        return mPermissionDeniedUri;
     }
 
     @Override
@@ -79,6 +86,10 @@ public class LoadDB extends RunnableOnFinish {
             return;
         } catch (EmptyKeyException e) {
             finish(false, mCtx.getString(R.string.error_nopass));
+            return;
+        } catch (ContentPermissionDeniedException e) {
+            mPermissionDeniedUri = e.getUri();
+            finish(false, mCtx.getString(R.string.file_not_found_content));
             return;
         } catch (ContentFileNotFoundException e) {
             finish(false, mCtx.getString(R.string.file_not_found_content));
