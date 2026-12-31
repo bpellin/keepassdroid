@@ -878,7 +878,7 @@ public class ImporterV4 extends Importer {
 			return KdbContext.Group;
 		} else if ( ctx == KdbContext.GroupCustomDataItem && name.equalsIgnoreCase(ElemStringDictExItem)) {
 			if (groupCustomDataKey != null && groupCustomDataValue != null) {
-				ctxGroup.customData.put(groupCustomDataKey, groupCustomDataKey, customDataLastMod);
+				ctxGroup.customData.put(groupCustomDataKey, groupCustomDataValue, customDataLastMod);
 			} else {
 				assert(false);
 			}

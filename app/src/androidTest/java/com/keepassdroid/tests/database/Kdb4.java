@@ -24,6 +24,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.List;
 
 import android.content.Context;
 import android.content.res.AssetManager;
@@ -31,6 +32,10 @@ import android.content.res.AssetManager;
 import androidx.test.platform.app.InstrumentationRegistry;
 
 import com.keepassdroid.database.PwDatabaseV4;
+import com.keepassdroid.database.PwEntryV4;
+import com.keepassdroid.database.PwGroup;
+import com.keepassdroid.database.PwGroupV4;
+import com.keepassdroid.database.PwIconStandard;
 import com.keepassdroid.database.exception.InvalidDBException;
 import com.keepassdroid.database.exception.PwDbOutputException;
 import com.keepassdroid.database.load.Importer;
@@ -44,6 +49,7 @@ import com.keepassdroid.tests.TestUtil;
 import org.junit.Before;
 import org.junit.Test;
 
+import static junit.framework.TestCase.assertEquals;
 import static junit.framework.TestCase.assertTrue;
 
 public class Kdb4 {
@@ -113,6 +119,43 @@ public class Kdb4 {
 
         fos.close();
 
+    }
+
+    @Test
+    public void testSavingKeepsEntryAndGroupCustomData() throws IOException, InvalidDBException, PwDbOutputException {
+        AssetManager am = ctx.getAssets();
+        InputStream is = am.open("test-kdbxv4.kdbx", AssetManager.ACCESS_STREAMING);
+        PwDatabaseV4 db = new ImporterV4(ctx.getFilesDir()).openDatabase(is, "1", null);
+        is.close();
+
+        PwGroupV4 group = new PwGroupV4(true, true, "Shared", db.iconFactory.getIcon(PwIconStandard.FOLDER));
+        group.customData.put("KeeShare/Reference", "group value");
+        ((PwGroupV4) db.rootGroup).AddGroup(group, true);
+
+        PwEntryV4 old = new PwEntryV4(group);
+        old.customData.put("BrowserHideEntry", "false");
+        PwEntryV4 entry = new PwEntryV4(group);
+        entry.customData.put("BrowserHideEntry", "true");
+        entry.customData.put("Empty", "");
+        entry.history.add(old);
+        group.AddEntry(entry, true);
+
+        // Save twice, so that a value changed while reading shows up as well
+        for (int i = 0; i < 2; i++) {
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            PwDbOutput.getInstance(db, bos).output();
+            db = new ImporterV4(ctx.getFilesDir())
+                    .openDatabase(new ByteArrayInputStream(bos.toByteArray()), "1", null);
+        }
+
+        List<PwGroup> groups = db.rootGroup.childGroups;
+        PwGroupV4 savedGroup = (PwGroupV4) groups.get(groups.size() - 1);
+        assertEquals(group.customData, savedGroup.customData);
+
+        PwEntryV4 savedEntry = (PwEntryV4) savedGroup.childEntries.get(0);
+        assertEquals(entry.customData, savedEntry.customData);
+        assertEquals(old.customData, savedEntry.history.get(0).customData);
+        assertTrue(((PwGroupV4) db.rootGroup).customData.isEmpty());
     }
 
     @Before
