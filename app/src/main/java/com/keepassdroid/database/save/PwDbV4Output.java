@@ -464,6 +464,10 @@ public class PwDbV4Output extends PwDbOutput {
 			}
 		}
 
+		if (group.customData.size() > 0) {
+			writeList(ElemCustomData, group.customData);
+		}
+
 	}
 	
 	private void endGroup() throws IllegalArgumentException, IllegalStateException, IOException {
@@ -502,6 +506,10 @@ public class PwDbV4Output extends PwDbOutput {
 		writeList(entry.strings, true);
 		writeList(entry.binaries);
 		writeList(ElemAutoType, entry.autoType);
+
+		if (entry.customData.size() > 0) {
+			writeList(ElemCustomData, entry.customData);
+		}
 		
 		if (!isHistory) {
 			writeList(ElemHistory, entry.history, true);
