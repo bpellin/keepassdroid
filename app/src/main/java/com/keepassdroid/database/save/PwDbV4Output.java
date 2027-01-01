@@ -876,15 +876,16 @@ public class PwDbV4Output extends PwDbOutput {
 		
 		StringBuilder sb = new StringBuilder();
 		
-		char ch;
-		for (int i = 0; i < text.length(); i++) {
-			ch = text.charAt(i);
+		int ch;
+		for (int i = 0; i < text.length(); i += Character.charCount(ch)) {
+			ch = text.codePointAt(i);
 			
 			if(((ch >= 0x20) && (ch <= 0xD7FF)) ||              
 			        (ch == 0x9) || (ch == 0xA) || (ch == 0xD) ||
-			        ((ch >= 0xE000) && (ch <= 0xFFFD))) {
+			        ((ch >= 0xE000) && (ch <= 0xFFFD)) ||
+			        (ch >= 0x10000)) {
 				
-				sb.append(ch);
+				sb.appendCodePoint(ch);
 			}
 
 		}
